@@ -6,64 +6,66 @@
 <title>Who Actually Agreed?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a law-review graphics desk, exact and quiet
-   IDEA a page of the U.S. Reports crossed with the Court's conference tally sheet
-   PICTURE the justice x Part grid of the chosen case, Parts short of five votes struck in red
-   COLOUR white paper, black ink, slate for joined, signal red for no majority; night is the same sheet inverted
-   TYPE Libre Caslon Text (the Reports' face) for titles and names + Inter for figures and labels
+/* Styled to match William Neely's website (Wills Website/style.css): black, carmine and warm grays on white.
+   PICTURE the justice x Part grid of the chosen case, Parts short of five votes marked in carmine
+   COLOUR near-black ink, graded grays for joined, carmine for no majority; light only, like the main site
+   TYPE Libre Baskerville for titles and names, Source Sans 3 for text and labels, IBM Plex Mono for citations and counts
    LAYOUT title and figures across the top, the grid full width under the case picker, joinder lines beside it; stacks below 760px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#141414,#ecebe8);--mute:light-dark(#5d5d5d,#a3a3a0);--rule:light-dark(#d9d9d6,#33363b);--wash:light-dark(#f4f4f2,#1b1e22);--slate:light-dark(#2e5e8c,#7fa9d4);--slate2:light-dark(#9db6cf,#3f5a76);--red:light-dark(#c8102e,#ff5a6e);--redw:light-dark(#fbe7ea,#3a1d22);--gold:light-dark(#9a6b00,#e0b24a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#2b2b2b;--mute:#4a4a4a;--faint:#8a8a87;--rule:#e3e2de;--wash:#f4f3f0;--slate:#5c5c59;--slate2:#c4c3bf;--red:#960018;--redk:#6e0012;--redw:#f8e6e9;--gold:#b0afab;
+  --serif:"Libre Baskerville",Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.serif{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.01em}
-h1{font-size:clamp(32px,4.4vw,50px);line-height:1.06;margin:0 0 12px;text-wrap:balance;max-width:17em}
-h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--soft);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0 0 12px;text-wrap:balance;max-width:17em}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
 h3{font-size:20px;margin:0 0 6px}
 p{margin:0 0 12px;max-width:68ch}
-a{color:inherit}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--redk)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .rule{border-top:1px solid var(--rule)}
-.thick{border-top:3px solid var(--ink)}
+.thick{border-top:3px double var(--ink)}
 .mute{color:var(--mute)}
 .small{font-size:13px}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;gap:4px 22px;flex-wrap:wrap;padding:10px max(5vw,16px);font-size:14px}
-nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-nav a:hover,nav a:focus-visible{border-color:var(--red);outline:none}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);border-top:4px solid var(--red)}
+nav .wrap{display:flex;gap:4px 26px;flex-wrap:wrap;padding:12px max(5vw,16px);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
 .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px double var(--ink)}
 .fig1{padding:10px 12px 0 0}
-.fig1 b{display:block;font:400 clamp(30px,3.6vw,44px)/1 "Libre Caslon Text",Georgia,serif}
+.fig1 b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--serif);color:var(--ink)}
 .fig1 b.red{color:var(--red)}
 .fig1 span{font-size:13px;color:var(--mute);display:block;margin-top:6px}
 .picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:28px 0 14px}
-.picker label{font-size:14px;color:var(--mute)}
+.picker label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
 .picker select{width:min(100%,340px)}
 .samples{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 18px}
 #chips{display:flex;flex-wrap:wrap;gap:6px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-input[type=search]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);width:min(100%,340px);min-height:44px}
-input:focus-visible,button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
-.chip{font:14px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+input[type=search]{font:16px var(--sans);padding:10px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--bg);color:var(--ink);width:min(100%,340px);min-height:44px}
+input[type=search]:hover,select:hover{border-color:var(--ink)}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.chip{font:600 13px var(--sans);letter-spacing:.06em;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:2px;transition:background .2s,border-color .2s,color .2s}
 .chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]:hover{background:var(--red);border-color:var(--red)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:28px;align-items:start}
 .casehead{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:10px}
 .casehead h2{margin:0}
-.badge{font-size:13px;padding:2px 8px;border:1px solid currentColor;white-space:nowrap}
-.badge.ok{color:var(--slate)}.badge.no{color:var(--red)}.badge.nc{color:var(--mute)}
-.gridwrap{overflow-x:auto;border-top:3px solid var(--ink)}
+.badge{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;white-space:nowrap}
+.badge.ok{color:var(--mute)}.badge.no{color:var(--red)}.badge.nc{color:var(--mute)}
+.gridwrap{overflow-x:auto;border-top:3px double var(--ink)}
 table.jx{border-collapse:collapse;font-size:14px;width:100%}
 .jx th,.jx td{padding:0;text-align:center;border-bottom:1px solid var(--rule)}
-.jx th.n{text-align:left;padding:8px 14px 8px 0;font:400 15px "Libre Caslon Text",Georgia,serif;white-space:nowrap;position:sticky;left:0;background:var(--bg)}
+.jx th.n{text-align:left;padding:8px 14px 8px 0;font:400 15px var(--serif);white-space:nowrap;position:sticky;left:0;background:var(--bg)}
 .jx thead th{font-weight:600;padding:10px 2px 6px;white-space:nowrap;font-size:13px}
 .jx thead th.short{color:var(--red)}
+#cCite{font:13px var(--mono);color:var(--faint)}
 .jx thead .lab th{font-weight:400;color:var(--mute);font-size:12px;padding:0 2px 8px}
 .jx td div{height:34px;margin:3px;display:grid;place-items:center;font-size:12px;font-weight:600}
 .c-A{background:var(--ink);color:var(--bg)}
@@ -71,7 +73,7 @@ table.jx{border-collapse:collapse;font-size:14px;width:100%}
 .c-m{background:var(--slate2)}
 .c-i{background:repeating-linear-gradient(135deg,var(--slate2) 0 3px,transparent 3px 7px);outline:1px solid var(--slate2);outline-offset:-1px}
 .jx td.short div:not([class]){background:var(--redw)}
-.jx tfoot td{font-weight:600;padding:8px 2px;font-size:14px;font-variant-numeric:tabular-nums}
+.jx tfoot td{font-family:var(--mono);font-weight:500;padding:8px 2px;font-size:13px;font-variant-numeric:tabular-nums}
 .jx tfoot td.short{color:var(--red)}
 .jx tfoot th{text-align:left;font-weight:400;color:var(--mute);font-size:13px;position:sticky;left:0;background:var(--bg)}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:12px}
@@ -81,7 +83,7 @@ table.jx{border-collapse:collapse;font-size:14px;width:100%}
 .ops li{list-style:none;padding:10px 0;border-bottom:1px solid var(--rule)}
 .ops ul{padding:0;margin:0}
 .ops b{font-weight:600}
-.ops q{display:block;margin-top:4px;color:var(--mute);font:italic 14px/1.45 "Libre Caslon Text",Georgia,serif;quotes:none}
+.ops q{display:block;margin-top:4px;color:var(--mute);font:italic 14px/1.45 var(--serif);quotes:none}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 .bars .row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
 .bars .lab{font-size:14px;line-height:1.3}
@@ -90,7 +92,7 @@ table.jx{border-collapse:collapse;font-size:14px;width:100%}
 .track .b1,.track .b2{position:absolute;left:0;height:11px}
 .track .b1{top:1px;background:var(--op)}
 .track .b2{top:14px;background:transparent;border:2px solid var(--op);height:11px}
-.num{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
 .dots .row{display:grid;grid-template-columns:3.6em minmax(0,1fr) 3em;gap:10px;align-items:center;height:30px;border-bottom:1px solid var(--rule)}
 .dots .row.thin{opacity:.45}
 .dline{position:relative;height:100%;background:linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
@@ -101,18 +103,20 @@ table.jx{border-collapse:collapse;font-size:14px;width:100%}
 .legend i.sw{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--op);margin-right:6px;vertical-align:-1px}
 .scroll{overflow-x:auto}
 table.t{border-collapse:collapse;width:100%;font-size:14px}
-.t th{font-weight:600;text-align:left;font-size:13px;padding:8px 8px 8px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.t th{font-weight:700;text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:8px 8px 8px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
 .t td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.t td.r{font-family:var(--mono);font-size:13px}
 .t td.r,.t th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .t tbody tr{cursor:pointer}
 .t tbody tr:hover td{background:var(--wash)}
-.t .nm{font-family:"Libre Caslon Text",Georgia,serif;font-size:15px}
+.t .nm{font-family:var(--serif);font-size:15px}
 .rbar{position:relative;height:14px;min-width:90px;background:var(--wash)}
 .rbar span{position:absolute;inset:0 auto 0 0;background:var(--red)}
 .rbar em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 .morebtn{margin-top:12px}
-select{font:15px Inter,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink)}
-.picker label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink)}
+select{font:15px var(--sans);min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:2px;background:var(--bg);color:var(--ink)}
+.picker label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-size:14px;font-weight:400;letter-spacing:0;text-transform:none}
+input[type=checkbox]{accent-color:var(--red)}
 .sortable th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;min-height:28px}
 .sortable th button::after{content:"";display:inline-block;width:1em;color:var(--red)}
 .sortable th[aria-sort=ascending] button::after{content:" ▲"}
@@ -121,30 +125,31 @@ select{font:15px Inter,sans-serif;min-height:44px;padding:8px 10px;border:1px so
 .mj i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:0}
 .mj-none i{background:var(--red)}.mj-split i{background:linear-gradient(90deg,var(--red) 50%,var(--slate) 50%)}.mj-all i{background:var(--slate)}.mj-na i{outline:1px dashed var(--mute);outline-offset:-1px}
 .ds td div{min-height:58px;margin:3px;padding:6px 8px;text-align:left;font-size:13px;line-height:1.3;display:block}
-.ds td .s-yes{background:var(--slate);color:light-dark(#fff,#121417)}
-.ds td .s-no{background:var(--red);color:light-dark(#fff,#121417)}
+.ds td .s-yes{background:var(--slate);color:#fff}
+.ds td .s-no{background:var(--red);color:#fff}
 .ds td .s-qualified_no{background:repeating-linear-gradient(135deg,var(--redw) 0 4px,transparent 4px 8px);outline:1px solid var(--red);outline-offset:-1px}
 .ds td .s-not_reached{color:var(--mute)}
 .ds td .s-other{outline:1px solid var(--ink);outline-offset:-1px}
 .ds td .s-dismiss,.ds td .s-affirm,.ds td .s-either{background:var(--wash)}
-.ds td .s-reverse{background:var(--slate);color:light-dark(#fff,#121417)}
+.ds td .s-reverse{background:var(--slate);color:#fff}
 .ds td small{display:block;opacity:.8;font-size:12px;margin-top:2px}
 .ds thead th{text-align:left;font-weight:600;font-size:13px;padding:8px 4px;vertical-align:bottom;min-width:9.5em}
 .ds .dis th.n{color:var(--mute)}
 .tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:22px 0 6px}
-.tally b{font:400 40px/1 "Libre Caslon Text",Georgia,serif;display:block}
+.tally b{font:700 40px/1 var(--serif);color:var(--ink);display:block}
 .dec{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--ink);margin-top:10px}
 .dec div{flex:1;background:var(--slate);position:relative}
 .dec-l{display:flex;gap:3px;font-size:12px;color:var(--mute)}
 .dec-l span{flex:1;text-align:center;overflow:hidden}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:18px;margin:14px 0}
-.kv b{font:400 30px/1.05 "Libre Caslon Text",Georgia,serif;display:block}
+.kv b{font:700 28px/1.05 var(--serif);color:var(--ink);display:block}
 .kv span{font-size:13px;color:var(--mute)}
 footer{font-size:13px;color:var(--mute)}
+h2 + p.mute,.mute{color:var(--mute)}
 .loading{color:var(--mute);font-size:14px}
 @media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.tally{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig1 b{font-size:28px}.jx td div{height:28px;margin:2px}.bars .row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}table.t{font-size:13px}.hide-s{display:none}.ds td div{min-height:44px;font-size:12px}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;white-space:nowrap;gap:20px;font-size:12px;scrollbar-width:none}nav a{flex:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig1 b{font-size:28px}.jx td div{height:28px;margin:2px}.bars .row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}table.t{font-size:13px}.hide-s{display:none}.ds td div{min-height:44px;font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.jx td div{transition:background-color .25s}}
 </style>
 </head>
@@ -302,7 +307,7 @@ const SHORTK = {lead:'lead', concur:'concurring', concur_judgment:'concurring in
   concur_judgment_part_dissent_part:'in judgment/dissenting in part', dissent_part:'dissenting in part', separate:'separate', no_part:'no part'};
 const LABEL = {court:'Court', unanimous:'Court', opinion:'plurality', unassigned:'?'};
 const SOURCE = {syllabus:'Parsed from the syllabus joinder block.', opening:'Parsed from each opinion’s opening line (no joinder block in this text).', none:'No joinder text could be parsed.'};
-const OPCOL = ['var(--ink)', 'var(--red)', 'var(--slate)', 'var(--gold)'];
+const OPCOL = ['var(--ink)', 'var(--red)', 'var(--faint)', 'var(--gold)'];
 const FEATURED = [['1991-117', 'Casey'], ['2005-069', 'Rapanos'], ['1977-147', 'Bakke'], ['2010-078', 'Freeman'], ['2003-087', 'Seibert'], ['2019-040', 'June Medical'], ['2011-077', 'NFIB'], ['2004-014', 'Booker']];
 let S, C, cur, lbAll = false;
 
