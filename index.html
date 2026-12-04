@@ -151,6 +151,8 @@ h2 + p.mute,.mute{color:var(--mute)}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.tally{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav .wrap{flex-wrap:nowrap;white-space:nowrap;gap:20px;font-size:12px;scrollbar-width:none}nav a{flex:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig1 b{font-size:28px}.jx td div{height:28px;margin:2px}.bars .row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}table.t{font-size:13px}.hide-s{display:none}.ds td div{min-height:44px;font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.jx td div{transition:background-color .25s}}
+/* Embedded in another page (WordPress iframe): the host page scrolls, so no inner scrollbar and no sticky nav */
+html.embed,html.embed body{overflow:hidden}html.embed nav{position:static}
 </style>
 </head>
 <body>
@@ -298,6 +300,39 @@ h2 + p.mute,.mute{color:var(--mute)}
 <script>
 {
 const $ = s => document.querySelector(s);
+// Embed mode: when a host page (the WordPress snippet) answers our hello, report this page's height so the
+// frame can grow to fit, and ask the host to scroll (a cross-origin frame cannot scroll its parent itself).
+// Framed without such a host (e.g. an artifact viewer), the page behaves as a normal standalone page.
+let EMBED = false;
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+function goTo(el) {
+  if (!el) return;
+  if (EMBED) parent.postMessage({wnaScroll: Math.round(el.getBoundingClientRect().top + scrollY)}, '*');
+  else el.scrollIntoView({behavior: smooth()});
+}
+if (window.parent !== window) {
+  addEventListener('message', e => {
+    if (e.source !== parent || !e.data || !e.data.wnaHost || EMBED) return;
+    EMBED = true;
+    document.documentElement.classList.add('embed');
+    let last = 0;
+    const send = () => { const h = Math.ceil(document.documentElement.scrollHeight); if (h !== last) { last = h; parent.postMessage({wnaHeight: h}, '*'); } };
+    // several triggers: a resize observer alone can miss growth while the frame is not being painted
+    let queued = false;
+    const soon = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; send(); }, 60); } };
+    new ResizeObserver(soon).observe(document.body);
+    new MutationObserver(soon).observe(document.body, {childList: true, subtree: true, attributes: true});
+    addEventListener('load', send); addEventListener('resize', soon);
+    if (document.fonts) document.fonts.ready.then(send);
+    send();
+  });
+  const hello = () => parent.postMessage({wnaHello: 1}, '*');
+  hello(); addEventListener('load', hello);
+  document.querySelector('nav').addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (EMBED && a) { e.preventDefault(); goTo(document.getElementById(a.getAttribute('href').slice(1))); }
+  });
+}
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct = (x, d = 0) => x == null ? '–' : (100 * x).toFixed(d) + '%';
 const KIND = {lead:'Lead opinion', concur:'Concurring', concur_judgment:'Concurring in the judgment', dissent:'Dissenting',
@@ -440,7 +475,7 @@ function renderAc() {
   $('#acMore').textContent = ac.all ? 'Show first 25' : `Show all ${rows.length}`;
 }
 
-function pick(id) { if (C[id]) { renderCase(id, true); document.getElementById('matrix').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } }
+function pick(id) { if (C[id]) { renderCase(id, true); goTo(document.getElementById('matrix')); } }
 function fromHash() { const h = location.hash.slice(1); return h.startsWith('c-') && C && C[h.slice(2)] ? h.slice(2) : null; }
 
 $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b && C) renderCase(b.dataset.id, true); });
